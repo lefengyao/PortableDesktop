@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    旧版 WPF 宿主里的纯逻辑（模型 + 无 UI 依赖的服务）。
+    2026-11-27 从 PortableDesktop 抽出来：移植版原来用 <Compile Include="..\..\PortableDesktop\...">
+    直接吃旧版源码，删旧版就会编不过；抽成类库后两边都能引用。
+
+    TFM 用 net9.0-windows 而不是 net9.0：ShortcutParserService 走 WScript.Shell COM
+    （Type.GetTypeFromProgID），用中性 TFM 会报 CA1416「仅 Windows 支持」。
+    这里不引 WPF（没有 UseWPF），也不做 Win32 P/Invoke，所以只是标注平台，不拖框架进来。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- 源文件里显式写的是 namespace PortableDesktop.Models / .Services，保持原样：
+         移植版和测试项目都不用改 using。 -->
+    <RootNamespace>PortableDesktop</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

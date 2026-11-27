@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe = Windows 子系统：双击或命令行启动都不再挂一个黑色控制台窗口。
+         日志不依赖控制台——Main 里已把 Console.Out/Error 重定向到 cubit-port.log，
+         DialogReport 的输出也走同一个重定向，探针读的也是日志文件（不是 stdout）。 -->
+    <OutputType>WinExe</OutputType>
+    <!-- windows TFM：本宿主直调 Win32（无边框外壳、通用项对话框、Shell 图标）。
+         写成 net9.0 会让 CA1416 把每一处调用都标成"可能在其他平台运行"，
+         而这些调用本来就没有非 Windows 分支。 -->
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>PortableDesktop.Cubit</AssemblyName>
+    <!-- 命名空间故意不叫 PortableDesktop.Cubit：否则引用 PortableDesktop.Models 时
+         会出现 PortableDesktop.Cubit.PortableDesktop 这种解析歧义 -->
+    <RootNamespace>Cubit.Apps.PortableDesktop</RootNamespace>
+    <!-- 打包用：产物要能当独立程序分发，版本与图标跟旧版对齐（app.ico 随本工程存放，不再引用旧版目录） -->
+    <Version>0.1.0</Version>
+    <Product>便携桌面 · Cubit 实践</Product>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hexa.NET.ImGui" Version="2.2.9" />
+    <PackageReference Include="Silk.NET.Input" Version="2.23.0" />
+    <PackageReference Include="Silk.NET.Maths" Version="2.23.0" />
+    <PackageReference Include="Silk.NET.Windowing" Version="2.23.0" />
+  </ItemGroup>
+
+  <!--
+    Cubit 引擎以源码工程方式引用（同一台机器上的两个仓库）。
+    路径变化时只需要改这三行；等引擎发布 NuGet 后再换成 PackageReference。
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\03-engines\Cubit\Cubit-Engine\src\Cubit.Core\Cubit.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\..\..\03-engines\Cubit\Cubit-Engine\src\Cubit.Desktop\Cubit.Desktop.csproj" />
+    <ProjectReference Include="..\..\..\..\..\..\03-engines\Cubit\Cubit-Engine\src\Cubit.ImGui\Cubit.ImGui.csproj" />
+  </ItemGroup>
+
+  <!--
+    复用旧版的纯逻辑（Models + 服务）已抽成 PortableDesktop.Core 类库。
+    旧版 WPF 宿主于 2026-11-27 退役（旧代码见 tag legacy-wpf-v1），
+    这里不再用 <Compile Include="..\..\PortableDesktop\..."> 跨目录吃源码。
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\PortableDesktop.Core\PortableDesktop.Core.csproj" />
+  </ItemGroup>
+
+</Project>

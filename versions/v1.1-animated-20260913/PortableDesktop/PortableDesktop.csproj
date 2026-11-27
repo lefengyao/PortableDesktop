@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <!--
+    本项目零 NuGet 依赖：
+    图标提取全部走 Win32 Shell API（shell32/user32），不再使用 System.Drawing；
+    WPF 与 System.Windows.Interop 由 net9.0-windows 自带的 WindowsDesktop 框架提供。
+    好处是 clone 下来直接 dotnet build 即可，不需要联网还原任何包。
+  -->
+</Project>

@@ -1,0 +1,4 @@
+f5573a63504d62c6274a7478172957a3380937f0fc7f5120b7963493f4e40e7e *PortableDesktop-1.3.0-Setup.exe
+2c635c992327f8c449bad92dcb42472b329a21b9bb47763b6f8b2201e0809b4a *PortableDesktop-1.3.0.msi
+39c3ae3cb7ec5a89bcb1ec71814ca298045e7388c15559db98470bbbd89bd9de *PortableDesktop-1.3.0-portable.exe
+706cac13408c71c3b15aec6f10ae87ebdb755f245ca9121bb60ce0bd0d1b56f4 *PortableDesktop-1.3.0-framework-dependent.zip

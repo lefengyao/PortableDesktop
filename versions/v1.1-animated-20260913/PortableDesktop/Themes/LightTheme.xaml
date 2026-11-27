@@ -1,0 +1,71 @@
+<!--
+    浅色主题 —— 只放颜色，不放结构。
+    结构（圆角、控件模板、动效）统一在 Themes/Shared.xaml 里，
+    切换主题时只会替换本文件，所以新增主题只要复制一份改色值即可。
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ========== 窗口与标题栏 ========== -->
+    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="0.35,1">
+        <GradientStop Color="#FBFCFF" Offset="0"/>
+        <GradientStop Color="#F1F3FB" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="WindowForegroundBrush" Color="#1A1A2E"/>
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TitleBarForegroundBrush" Color="#1A1A2E"/>
+    <SolidColorBrush x:Key="SeparatorBrush" Color="#E6E6F0"/>
+
+    <!-- ========== 卡片 ========== -->
+    <LinearGradientBrush x:Key="CardBackgroundBrush" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#FDFDFF" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="CardHoverBackgroundBrush" Color="#F5F3FF"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#E9E9F3"/>
+    <SolidColorBrush x:Key="CardHoverBorderBrush" Color="#D6CFFF"/>
+    <Color x:Key="CardShadowColor">#FF000000</Color>
+
+    <!-- ========== 强调色 ========== -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#6C5CE7"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#5A4BD1"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#EFECFF"/>
+
+    <!-- ========== 图标盘 ========== -->
+    <LinearGradientBrush x:Key="IconContainerBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F5F2FF" Offset="0"/>
+        <GradientStop Color="#E9E3FF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconContainerHotBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E6DEFF" Offset="0"/>
+        <GradientStop Color="#D8CDFF" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="IconPlateBorderBrush" Color="#E4DDFF"/>
+
+    <!-- ========== 标题栏按钮 ========== -->
+    <SolidColorBrush x:Key="TitleBarButtonForegroundBrush" Color="#6B6B85"/>
+    <SolidColorBrush x:Key="TitleBarButtonHoverBrush" Color="#EDEDF7"/>
+    <SolidColorBrush x:Key="CloseButtonForegroundBrush" Color="#E5484D"/>
+    <SolidColorBrush x:Key="CloseButtonHoverBackgroundBrush" Color="#E5484D"/>
+
+    <!-- ========== 滚动条 ========== -->
+    <SolidColorBrush x:Key="ScrollBarThumbBrush" Color="#C9C9DC"/>
+    <SolidColorBrush x:Key="ScrollBarThumbHoverBrush" Color="#A9A9C6"/>
+    <SolidColorBrush x:Key="ScrollBarTrackBrush" Color="#F1F1F8"/>
+
+    <!-- ========== 下拉框 / 菜单 ========== -->
+    <SolidColorBrush x:Key="ComboBoxBackgroundBrush" Color="#F2F3FA"/>
+    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#DDDEEB"/>
+    <SolidColorBrush x:Key="ComboBoxHoverBorderBrush" Color="#6C5CE7"/>
+    <SolidColorBrush x:Key="ComboBoxPopupBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ComboBoxItemHoverBrush" Color="#F2F0FF"/>
+    <SolidColorBrush x:Key="ComboBoxItemSelectedBrush" Color="#E4DEFC"/>
+
+    <!-- ========== 空状态 / 拖拽遮罩 ========== -->
+    <SolidColorBrush x:Key="EmptyStateBorderBrush" Color="#DCDCE8"/>
+    <SolidColorBrush x:Key="EmptyStateForegroundBrush" Color="#9A9AB0"/>
+    <SolidColorBrush x:Key="EmptyStateTitleBrush" Color="#1A1A2E"/>
+    <SolidColorBrush x:Key="DropOverlayBrush" Color="#6C5CE7"/>
+    <SolidColorBrush x:Key="DropOverlayBorderBrush" Color="#6C5CE7"/>
+
+</ResourceDictionary>
