@@ -41,7 +41,7 @@
 
   <!--
     复用旧版的纯逻辑（Models + 服务）已抽成 PortableDesktop.Core 类库。
-    旧版 WPF 宿主于 2026-11-27 退役（旧代码见 tag legacy-wpf-v1），
+    旧版 WPF 宿主于 2026-11-27 退役、代码已从仓库删除，
     这里不再用 <Compile Include="..\..\PortableDesktop\..."> 跨目录吃源码。
   -->
   <ItemGroup>

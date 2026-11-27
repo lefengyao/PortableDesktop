@@ -1,9 +1,6 @@
 # 构建/探针临时目录（可随时删，不入库）
 .workbuddy/tmp/
 
-# 探针每次运行都会重拍/重写，不入库；要留档的图放 docs/screenshots/
-Probe/shots/
-
 # 编译产物
 [Bb]in/
 [Oo]bj/
@@ -40,10 +37,6 @@ installer/*.msi
 installer/*.exe
 installer/*.wixpdb
 
-# 发行版归档：按版本号分目录，二进制不入库，只留 README.md 与 SHA256SUMS.txt
-release/**/*.exe
-release/**/*.msi
-release/**/*.zip
 
 # 探针抓图产物（每次运行重拍；要留档的图放 cubit-port/docs/）
 cubit-port/probes/*.png

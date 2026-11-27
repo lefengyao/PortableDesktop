@@ -2,9 +2,8 @@
 
 用 Cubit 引擎内核重做便携桌面的界面层，验证「引擎能不能当桌面工具的内核用」。
 
-**2026-11-27 起，这里是唯一主线。** 旧版 WPF 宿主已退役，代码与 XAML 原样存档在
-`git tag legacy-wpf-v1`（`git show legacy-wpf-v1:PortableDesktop/MainWindow.xaml` 随时取回对照）；
-其中与界面无关的纯逻辑抽成了 `PortableDesktop.Core` 类库，77 个单测继续跟着跑。
+**2026-11-27 起，这里是唯一主线。** 旧版 WPF 宿主已退役，其代码于 2026-11-28 随历史一起从仓库删除；
+其中与界面无关的纯逻辑保留为 `PortableDesktop.Core` 类库，77 个单测继续跟着跑。
 本目录做到「界面一比一、能点、能拖、能启动、分区可编辑」；
 写盘只碰 `zones.json` 与条目的归属三字段，其余旧版数据只读，
 自己的界面状态（主题 / 视图）记在 `%LocalAppData%\PortableDesktop.Cubit\state.json`。
@@ -471,7 +470,7 @@ probes/
   shot.py                 按 DPI 感知截图（PrintWindow）
 ```
 
-旧版 WPF 宿主已于 2026-11-27 退役（旧代码与 XAML 见 `git tag legacy-wpf-v1`），
+旧版 WPF 宿主已于 2026-11-27 退役，代码随后从仓库删除，
 其中纯逻辑抽成 `PortableDesktop.Core` 类库：Models 全部 + 4 个无 UI 依赖的 Service，
 移植版和单元测试都用 `<ProjectReference>` 引用它，不再跨目录 `<Compile Include>` 吃旧版源码。
 `IconExtractorService` 没有复用——它返回 WPF 的 `ImageSource`，Cubit 侧改走纹理。

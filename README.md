@@ -17,8 +17,8 @@
 
 把常用的文件、文件夹或程序快捷方式**拖进来**，它们就会变成一格格漂亮的图标。之后只需**单击一下**，即可瞬间启动 —— 无边框圆角小窗常驻桌面，四套主题随心切换。
 
-> **2026-11-27 变更**：旧版 WPF 宿主已退役，界面层改用 Cubit 引擎 + ImGui 重写（`cubit-port/`），
-> 现在是唯一主线。旧代码与 XAML 完整存档在 **`git tag legacy-wpf-v1`**，随时可 `checkout` 取回。
+> **界面层已换成 Cubit 引擎 + ImGui**（`cubit-port/`），这是唯一主线。
+> 2026-11-28 起，旧版 WPF 代码、历史快照与发布归档都已从仓库移除，仓库只保留当前这一个版本。
 
 ## 🚀 跑起来
 
@@ -47,29 +47,12 @@ cd cubit-port
 │   └── README.md                  #   ← 具体说明都在这
 ├── PortableDesktop.Core/          # 纯逻辑类库：Models + 存储/分区/快捷方式服务
 ├── PortableDesktop.Tests/         # xUnit 单测（77 个，覆盖 Core）
-├── Probe/                         # 旧版 WPF 的 UI 探针（随旧版退役，仅存档）
-├── versions/                      # 历史版本快照
 └── PortableDesktop.sln            # Core + Tests
 ```
 
-数据仍是纯 JSON，落在 `%LocalAppData%\PortableDesktop\`（`items.json` / `settings.json` / `zones.json`），
-新旧版本读写同一份；界面状态另存 `%LocalAppData%\PortableDesktop.Cubit\state.json`。
+条目与分区是纯 JSON，落在 `%LocalAppData%\PortableDesktop\`（`items.json` / `settings.json` / `zones.json`）；
+界面状态另存 `%LocalAppData%\PortableDesktop.Cubit\state.json`。
 环境变量 `PORTABLE_DESKTOP_DATA` 可以把数据目录指到别处。
-
-## 🕰️ 旧版（WPF）去哪了
-
-| | |
-|---|---|
-| 代码 | `git tag legacy-wpf-v1` —— WPF 宿主、XAML、主题、控件全部原样保留 |
-| 为什么退役 | 界面层整体换到 Cubit 引擎，WPF 那套只剩参照价值；留着会让人误以为有两条主线 |
-| 还活着什么 | `Models` + 4 个无 UI 依赖的 `Services` 抽成 `PortableDesktop.Core`，测试和主线共用 |
-
-取回某个文件看当年的数值（例如字号、边距、圆角）：
-
-```bash
-git show legacy-wpf-v1:PortableDesktop/MainWindow.xaml
-git checkout legacy-wpf-v1 -- PortableDesktop/    # 整份还原到工作区（别忘了删掉）
-```
 
 ## 🛠️ 技术栈
 
